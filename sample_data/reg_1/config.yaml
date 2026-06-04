@@ -1,0 +1,51 @@
+case_name: reg_1
+resolution_minutes: 15
+lookback_steps: 576
+horizon_steps: 96
+input_feature: V
+source_matrix: sample_data_source_redacted_for_public_release
+dense_oracle: false
+sensor_nodes_requested:
+  - 150r
+sensor_columns_resolved:
+  - request: 150r
+    column_name: 150r
+    column_index_0based: 1
+target_nodes_requested:
+  - 49
+  - 64
+  - 66
+target_columns_resolved:
+  - request: 49
+    column_name: 49.1.2.3
+    column_index_0based: 32
+  - request: 64
+    column_name: 64.1.2.3
+    column_index_0based: 45
+  - request: 66
+    column_name: 66.1.2.3
+    column_index_0based: 47
+
+sample_release:
+  is_sample: true
+  sample_duration_days: 30
+  sample_time_steps: 2880
+  sample_source: First chronological windows from the full processed training split.
+  dense_oracle_included: false
+  intended_use: Workflow verification and compact-scale code reproducibility, not full-result reproduction.
+split:
+  train: 0.7
+  val: 0.15
+  test: 0.15
+sample_counts:
+  total: 2209
+  train: 1546
+  val: 331
+  test: 332
+tensor_shapes:
+  X_train: [1546, 576, 1]
+  y_train: [1546, 96, 3]
+  X_val: [331, 576, 1]
+  y_val: [331, 96, 3]
+  X_test: [332, 576, 1]
+  y_test: [332, 96, 3]
